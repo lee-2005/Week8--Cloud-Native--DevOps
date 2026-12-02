@@ -104,6 +104,14 @@ const upsertProductHandler = async (
 
     stage = 'response-mapping';
     if (!result.success) {
+      context.warn(
+        JSON.stringify({
+          operation: 'upsert-product',
+          outcome: 'rejected',
+          reason: result.reason,
+          invalidFields: result.issues.map((issue) => issue.field),
+        }),
+      );
       return {
         status: 400,
         jsonBody: {
